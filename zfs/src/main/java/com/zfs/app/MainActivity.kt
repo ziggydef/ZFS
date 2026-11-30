@@ -59,16 +59,25 @@ private val AccentSoft = Color(0xFFB9A5FF)
 private val Formats = listOf("ztxt", "zdoc", "zdata", "zlog", "zimg", "zvid", "zaud", "zpdf", "zarc", "zbin")
 
 class MainActivity : ComponentActivity() {
+    private var incomingUri by mutableStateOf<Uri?>(null)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        incomingUri = intent?.data
         window.statusBarColor = android.graphics.Color.rgb(9, 9, 13)
         window.navigationBarColor = android.graphics.Color.rgb(9, 9, 13)
-        setContent { ZfsApp() }
+        setContent { ZfsApp(incomingUri) }
+    }
+
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        incomingUri = intent.data
     }
 }
 
 @Composable
-private fun ZfsApp() {
+private fun ZfsApp(incomingUri: Uri?) {
     val context = androidx.compose.ui.platform.LocalContext.current
     var textMode by remember { mutableStateOf(false) }
     var sourceFile by remember { mutableStateOf<ByteArray?>(null) }
@@ -101,6 +110,28 @@ private fun ZfsApp() {
     fun report(message: String, good: Boolean = false) {
         status = message
         statusGood = good
+    }
+
+    LaunchedEffect(incomingUri) {
+        val uri = incomingUri ?: return@LaunchedEffect
+        try {
+            val bytes = context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
+                ?: error("Не удалось прочитать файл")
+            val name = displayName(uri)
+            require(bytes.size > 54 && bytes.copyOfRange(0, 4).contentEquals(byteArrayOf(0x5A, 0x46, 0x53, 0x46))) {
+                "Выбранный файл не похож на контейнер ZFSF"
+            }
+            containerFile = bytes
+            containerName = name
+            decryptPassword = ""
+            restored = null
+            restoredText = null
+            report("Файл открыт из другого приложения: $name. Введи пароль для расшифровки.")
+        } catch (e: Exception) {
+            containerFile = null
+            containerName = null
+            report("Не удалось открыть переданный файл: " + (e.message ?: "ошибка"))
+        }
     }
 
     val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
