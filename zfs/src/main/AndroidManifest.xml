@@ -6,23 +6,37 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-            <!-- Receive ZFSF containers from file managers and other apps -->
+            <!-- Receive all ZFS format containers by their type extension -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="content" android:mimeType="application/octet-stream" android:pathSuffix=".zfsf" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" android:pathSuffix=".ztxt" />
+                <data android:scheme="content" android:pathSuffix=".zdoc" />
+                <data android:scheme="content" android:pathSuffix=".zdata" />
+                <data android:scheme="content" android:pathSuffix=".zlog" />
+                <data android:scheme="content" android:pathSuffix=".zimg" />
+                <data android:scheme="content" android:pathSuffix=".zvid" />
+                <data android:scheme="content" android:pathSuffix=".zaud" />
+                <data android:scheme="content" android:pathSuffix=".zpdf" />
+                <data android:scheme="content" android:pathSuffix=".zarc" />
+                <data android:scheme="content" android:pathSuffix=".zbin" />
                 <data android:scheme="content" android:pathSuffix=".zfsf" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="file" android:pathSuffix=".ztxt" />
+                <data android:scheme="file" android:pathSuffix=".zdoc" />
+                <data android:scheme="file" android:pathSuffix=".zdata" />
+                <data android:scheme="file" android:pathSuffix=".zlog" />
+                <data android:scheme="file" android:pathSuffix=".zimg" />
+                <data android:scheme="file" android:pathSuffix=".zvid" />
+                <data android:scheme="file" android:pathSuffix=".zaud" />
+                <data android:scheme="file" android:pathSuffix=".zpdf" />
+                <data android:scheme="file" android:pathSuffix=".zarc" />
+                <data android:scheme="file" android:pathSuffix=".zbin" />
                 <data android:scheme="file" android:pathSuffix=".zfsf" />
             </intent-filter>
         </activity>
