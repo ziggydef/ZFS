@@ -61,9 +61,21 @@ private val Formats = listOf("ztxt", "zdoc", "zdata", "zlog", "zimg", "zvid", "z
 class MainActivity : ComponentActivity() {
     private var incomingUri by mutableStateOf<Uri?>(null)
 
+    private fun extractIncomingUri(intent: android.content.Intent?): Uri? {
+        if (intent == null) return null
+        intent.data?.let { return it }
+        intent.clipData?.let { clip ->
+            if (clip.itemCount > 0) clip.getItemAt(0)?.uri?.let { return it }
+        }
+        return try {
+            @Suppress("DEPRECATION")
+            intent.getParcelableExtra<Uri>(android.content.Intent.EXTRA_STREAM)
+        } catch (_: Exception) { null }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        incomingUri = intent?.data
+        incomingUri = extractIncomingUri(intent)
         window.statusBarColor = android.graphics.Color.rgb(9, 9, 13)
         window.navigationBarColor = android.graphics.Color.rgb(9, 9, 13)
         setContent { ZfsApp(incomingUri) }
@@ -72,7 +84,7 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: android.content.Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        incomingUri = intent.data
+        incomingUri = extractIncomingUri(intent)
     }
 }
 
