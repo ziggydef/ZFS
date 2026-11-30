@@ -5,8 +5,7 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-
-            <!-- Receive all ZFS format containers by their type extension -->
+            <!-- Extension-based association -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -38,6 +37,20 @@
                 <data android:scheme="file" android:pathSuffix=".zarc" />
                 <data android:scheme="file" android:pathSuffix=".zbin" />
                 <data android:scheme="file" android:pathSuffix=".zfsf" />
+            </intent-filter>
+            <!-- Generic document VIEW: bot-sent files may have generic MIME or opaque names -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/octet-stream" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+            <!-- Share-sheet compatibility -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/octet-stream" />
+                <data android:mimeType="*/*" />
             </intent-filter>
         </activity>
     </application>
